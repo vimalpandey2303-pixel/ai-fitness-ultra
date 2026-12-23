@@ -1,55 +1,46 @@
-# AI Fitness Ultra
+# AI Fitness Ultra (v3.0)
 
-**BMI-Based Fitness, Nutrition Modeling & Progress Tracking Platform**  
-*Winner — HITAM First-Year Hackathon (Debutant Category), expanded in 2nd year with progress tracking, adaptive programming, and coaching tools.*
+**Athletic Telemetry, Body Composition, Nutrition Logger & Training Split Platform**  
+*Winner — HITAM First-Year Hackathon (Debutant Category). Rebuilt in v3 as a sharp Swiss/Braun-inspired training utility that runs natively on **Vercel** (zero-config static hosting) or locally with **FastAPI + SQLite**.*
 
 ## Screenshots
 
-### Assessment & Live Metabolic Snapshot
-![AI Fitness Ultra Assessment & BMI Gauge](docs/screenshots/assessment.png)
+### 01 · Profile & Live Telemetry Strip
+![AI Fitness Ultra Profile & Telemetry](docs/screenshots/assessment.png)
 
-### Personalized Blueprint (Meals, Coping Toolkit & Weekly Workout Split)
-![AI Fitness Ultra Personalized Plan](docs/screenshots/my-plan.png)
+### 02 · Interactive Daily Meal Logger & Swaps
+![AI Fitness Ultra Meal Logger](docs/screenshots/my-plan.png)
 
-### Progress & Habit Tracker
-![AI Fitness Ultra Progress Tracker](docs/screenshots/progress-tracker.png)
+### 03 · Training Session, Set Logger & Rest Timer
+![AI Fitness Ultra Training Session](docs/screenshots/training.png)
+
+### 04 · Progress Log & Weight Trajectory
+![AI Fitness Ultra Progress Log](docs/screenshots/progress-tracker.png)
+
+## Why v3 Was Rebuilt (From Template to Utility)
+
+v1/v2 used a soft cream + serif + muted sage palette with rounded card boxes and static lists. v3 replaces it with:
+- **Swiss athletic telemetry aesthetic**: chalk white (`#FFFFFF`), concrete (`#F4F4F1`), carbon ink (`#111111`), signal orange (`#FF4D15`), 1px structural rules, and `Barlow Condensed` + `IBM Plex Mono` tabular numerals.
+- **Zero fluff**: opens straight into a live biometric telemetry strip and horizontal WHO BMI cutoff bar instead of a marketing hero.
+- **Real day-to-day functionality**: instant live recalculation, metric/imperial switch, US Navy body fat % + Waist-to-Height Ratio, interactive meal check-off/swapping/custom food logging, set-by-set workout tracking with load inputs and a **Web Audio rest timer**, adherence analytics, and JSON backup/restore.
 
 ## Features
 
-- **BMI & Metabolic Engine**: Computes BMI (WHO **Asian-Pacific** & **Global** cutoffs), healthy weight range, ponderal index, Deurenberg estimated body fat %, Mifflin-St Jeor **BMR**, and **TDEE**.
-- **Goal-Adaptive Nutrition Modeling**: Personalized calorie budgets, protein/carb/fat macro splits, fiber, and hydration targets for **Fat Loss / Recomposition**, **Weight Loss**, **Healthy Weight Gain**, and **Maintenance**.
-- **Indian & Global Meal Planner**: Dynamic calorie-scaled meal plans across **Vegetarian**, **Eggetarian**, **Non-Vegetarian**, and **Vegan** diets with swap alternatives.
-- **Weekly Workout Split Generator**: Adapts volume and exercises for experience level (`beginner`, `intermediate`, `advanced`) and equipment (`bodyweight`, `dumbbells`, `gym`).
-- **Coping & Adherence Toolkit**: Practical behavioral techniques for craving management, plateaus, sleep, and sustainable habits.
-- **Persistent Progress Tracker (SQLite)**: Log daily weight, BMI trend chart (SVG), hydration, sleep, energy, calories, and workout completion.
-- **Context-Aware AI Coach**: Answers questions about plateaus, macros, hydration, sleep, and training using the user's live profile and check-in history.
-- **Printable Blueprint**: Clean print stylesheet for saving/exporting a personalized plan as PDF.
+- **Body Composition Engine**: BMI (**WHO Asian-Pacific** & **Global** cutoffs), healthy weight band, ponderal index, **US Navy Body Fat %** (when waist & neck tape measures are entered, else Deurenberg estimate), **Waist-to-Height Ratio (WHtR)**, Mifflin-St Jeor **BMR**, and **TDEE**.
+- **Unit & Macro Controls**: Live `CM / KG` ↔ `FT-IN / LBS` conversion and 4 macro profiles (`Balanced`, `Hi-Protein`, `Low Carb`, `Perf Carb`).
+- **Interactive Daily Meal Logger**: Check off eaten meals to update live kcal/macro progress bars, cycle curated Indian & global swap options (`Vegetarian`, `Eggetarian`, `Non-Veg`, `Vegan`), and add custom foods.
+- **Training Split & Rest Timer**: 7-day plan adapted to experience and equipment (`Bodyweight`, `Dumbbells`, `Full Gym`), per-exercise load tracking, checkable set boxes, coping/adherence protocols, and a built-in countdown rest timer (`45s` / `60s` / `90s` / `2m` with audio beep).
+- **Progress Log & Backup**: Log weight, waist, hydration, sleep, energy, and workouts with SVG trajectory chart, adherence stats, and one-click JSON export/import.
+- **Diagnostic Coach Console**: Context-aware Q&A grounded in your live metrics and recent logs.
 
-## Tech Stack
+## Deploy on Vercel
 
-- **Backend**: Python 3.12, FastAPI, Pydantic, SQLite (stdlib `sqlite3`)
-- **Frontend**: Semantic HTML5, Vanilla CSS, Vanilla JavaScript, inline SVG charts & BMI gauge
+This repository includes [`vercel.json`](vercel.json) configured with `outputDirectory: "frontend"` and zero build steps:
 
-## Project Structure
+1. Import `vimalpandey2303-pixel/ai-fitness-ultra` in Vercel (or run `vercel --prod`).
+2. Leave Build Command empty — Vercel serves `frontend/` immediately with zero cold starts and full `localStorage` persistence.
 
-```text
-ai-fitness-ultra/
-├── backend/
-│   ├── __init__.py
-│   ├── database.py          # SQLite persistence layer
-│   ├── main.py              # FastAPI REST API + static server
-│   └── nutrition_engine.py  # BMI, BMR/TDEE, macro, meal, workout & coach engine
-├── frontend/
-│   ├── index.html
-│   ├── styles.css
-│   └── app.js
-├── tests/
-│   └── test_engine.py       # Unit & integration tests
-├── requirements.txt
-└── README.md
-```
-
-## Quick Start
+## Run Locally (FastAPI + SQLite)
 
 ```bash
 python3 -m venv .venv
@@ -58,14 +49,34 @@ pip install -r requirements.txt
 uvicorn backend.main:app --reload
 ```
 
-Open `http://127.0.0.1:8000` in your browser. Interactive API docs are available at `http://127.0.0.1:8000/docs`.
+Open `http://127.0.0.1:8000` (API docs at `/docs`).
 
-## Running Tests
+## Tests
 
 ```bash
 python3 -m unittest discover -s tests -v
+node --check frontend/engine.js && node --check frontend/app.js
+```
+
+## Project Structure
+
+```text
+ai-fitness-ultra/
+├── vercel.json              # Zero-config Vercel static deployment
+├── frontend/
+│   ├── index.html           # 5-tab Swiss athletic workspace
+│   ├── styles.css           # High-contrast utility design system
+│   ├── engine.js            # Standalone metabolic, meal, workout & coach engine
+│   └── app.js               # Interactive state, rest timer, charts & persistence
+├── backend/
+│   ├── database.py          # SQLite persistence layer
+│   ├── main.py              # FastAPI REST API + root static mount
+│   └── nutrition_engine.py  # Python nutrition & workout modeling engine
+├── tests/
+│   └── test_engine.py       # Unit & persistence tests
+└── docs/screenshots/        # UI screenshots embedded above
 ```
 
 ## Disclaimer
 
-Educational health and fitness modeling tool only. Consult a qualified physician or registered dietitian before making significant dietary or exercise changes.
+Educational fitness, body-composition, and nutrition modeling only. Consult a qualified physician or registered dietitian before making significant dietary or exercise changes.

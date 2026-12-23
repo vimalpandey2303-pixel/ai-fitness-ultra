@@ -138,9 +138,4 @@ def ask_coach(profile_id: int, payload: CoachRequest) -> dict:
     return {"reply": reply_msg, "messages": database.list_coach_messages(profile_id)}
 
 
-app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
-
-
-@app.get("/")
-def serve_index() -> FileResponse:
-    return FileResponse(str(FRONTEND_DIR / "index.html"))
+app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
