@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Fitness Ultra — BMI Fitness &amp; Nutrition Platform</title>
+  <meta name="description" content="Assess your BMI, generate personalized diet plans, workout routines, and coping strategies, and track progress with AI Fitness Ultra." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#assessment" aria-label="AI Fitness Ultra home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <path d="M4 18.5C7 10 12 6.5 23.5 5.5C22.5 16.5 17 22 9.5 22.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M6.5 21.5L15 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">AI Fitness <em>Ultra</em></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary sections">
+        <button id="nav-assessment" class="nav-link is-active" data-tab="assessment" type="button">Assessment</button>
+        <button id="nav-plan" class="nav-link" data-tab="plan" type="button">My Plan</button>
+        <button id="nav-tracker" class="nav-link" data-tab="tracker" type="button">Progress Tracker</button>
+        <button id="nav-coach" class="nav-link" data-tab="coach" type="button">AI Coach</button>
+      </nav>
+
+      <div class="header-profile">
+        <label for="profile-selector" class="sr-only">Active Profile</label>
+        <select id="profile-selector" title="Switch saved profile">
+          <option value="">New Profile</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: ASSESSMENT -->
+    <section id="tab-assessment" class="tab-panel is-active" aria-labelledby="hero-heading">
+      <div class="hero-row">
+        <div class="hero-copy">
+          <h1 id="hero-heading">Precision BMI assessment &amp; sustainable nutrition modeling.</h1>
+          <p class="hero-sub">
+            Built from the HITAM First-Year Hackathon–winning prototype, expanded into a full
+            health assessment, meal planning, workout programming, coping toolkit, and progress tracker.
+          </p>
+        </div>
+        <div class="hero-stat-strip" aria-label="Platform capabilities">
+          <div>
+            <span class="mono-num">Mifflin-St Jeor</span>
+            <span class="stat-caption">BMR &amp; TDEE Engine</span>
+          </div>
+          <div>
+            <span class="mono-num">WHO Asian &amp; Global</span>
+            <span class="stat-caption">BMI Cutoffs</span>
+          </div>
+          <div>
+            <span class="mono-num">4 Diet Modes</span>
+            <span class="stat-caption">Indian &amp; Global Meals</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="assessment-grid">
+        <form id="assessment-form" class="surface form-surface" novalidate>
+          <div class="surface-head">
+            <h2>Health Profile &amp; Goals</h2>
+            <p>Enter your measurements to preview or save a personalized roadmap.</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field span-2">
+              <label for="input-name">Full Name</label>
+              <input id="input-name" name="name" type="text" value="Vimal" required maxlength="60" placeholder="e.g., Vimal Pandey" />
+            </div>
+
+            <div class="field">
+              <label for="input-age">Age (years)</label>
+              <input id="input-age" name="age" type="number" min="13" max="95" value="20" required />
+            </div>
+
+            <div class="field">
+              <label for="input-sex">Biological Sex</label>
+              <select id="input-sex" name="sex">
+                <option value="male" selected>Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="input-height">Height (cm)</label>
+              <input id="input-height" name="height_cm" type="number" min="120" max="235" step="0.5" value="175" required />
+            </div>
+
+            <div class="field">
+              <label for="input-weight">Current Weight (kg)</label>
+              <input id="input-weight" name="weight_kg" type="number" min="30" max="260" step="0.1" value="76" required />
+            </div>
+
+            <div class="field">
+              <label for="input-target-weight">Target Weight (kg)</label>
+              <input id="input-target-weight" name="target_weight_kg" type="number" min="30" max="260" step="0.1" value="70" required />
+            </div>
+
+            <div class="field">
+              <label for="input-standard">BMI Classification Standard</label>
+              <select id="input-standard" name="bmi_standard">
+                <option value="asian_pacific" selected>WHO Asian-Pacific (Recommended)</option>
+                <option value="global">WHO Global Standard</option>
+              </select>
+            </div>
+
+            <div class="field span-2">
+              <label for="input-activity">Daily Activity Level</label>
+              <select id="input-activity" name="activity_level">
+                <option value="sedentary">Sedentary — desk work, minimal exercise</option>
+                <option value="light">Light — workouts 1–3 days/week</option>
+                <option value="moderate" selected>Moderate — workouts 3–5 days/week</option>
+                <option value="active">Active — hard training 6–7 days/week</option>
+                <option value="athlete">Athlete — twice-daily or physical labor</option>
+              </select>
+            </div>
+
+            <div class="field span-2">
+              <label for="input-goal">Primary Objective</label>
+              <div class="segmented" role="radiogroup" aria-label="Primary Objective">
+                <label class="seg-option"><input type="radio" name="goal" value="fat_loss" checked /><span>Fat Loss</span></label>
+                <label class="seg-option"><input type="radio" name="goal" value="weight_loss" /><span>Weight Loss</span></label>
+                <label class="seg-option"><input type="radio" name="goal" value="weight_gain" /><span>Weight Gain</span></label>
+                <label class="seg-option"><input type="radio" name="goal" value="maintenance" /><span>Maintain</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="input-diet">Dietary Preference</label>
+              <select id="input-diet" name="diet_type">
+                <option value="veg" selected>Vegetarian</option>
+                <option value="eggetarian">Eggetarian</option>
+                <option value="non_veg">Non-Vegetarian</option>
+                <option value="vegan">Vegan</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="input-experience">Training Experience</label>
+              <select id="input-experience" name="experience_level">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate" selected>Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+
+            <div class="field span-2">
+              <label for="input-equipment">Available Equipment</label>
+              <select id="input-equipment" name="equipment">
+                <option value="bodyweight">Home / Bodyweight Only</option>
+                <option value="dumbbells">Dumbbells &amp; Mat</option>
+                <option value="gym" selected>Full Gym Access</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="btn-generate-save" class="btn btn-primary" type="submit">Generate &amp; Save Plan</button>
+            <button id="btn-preview-only" class="btn btn-secondary" type="button">Quick Recalculate</button>
+          </div>
+          <p id="form-feedback" class="feedback-line" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="surface summary-surface" aria-live="polite">
+          <div class="surface-head">
+            <h2>Live Metabolic Snapshot</h2>
+            <p id="snapshot-subtitle">Calculated from your current inputs.</p>
+          </div>
+
+          <div class="gauge-wrap">
+            <svg id="bmi-gauge" viewBox="0 0 260 150" role="img" aria-label="BMI Gauge">
+              <defs>
+                <linearGradient id="bmiGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#3B82A6" />
+                  <stop offset="32%" stop-color="#1E6B52" />
+                  <stop offset="62%" stop-color="#C9823A" />
+                  <stop offset="100%" stop-color="#B84339" />
+                </linearGradient>
+              </defs>
+              <path d="M25 130 A105 105 0 0 1 235 130" fill="none" stroke="#E4E1D9" stroke-width="18" stroke-linecap="round"/>
+              <path d="M25 130 A105 105 0 0 1 235 130" fill="none" stroke="url(#bmiGrad)" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+              <line id="gauge-needle" x1="130" y1="130" x2="130" y2="42" stroke="#14211D" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="130" cy="130" r="7" fill="#14211D" />
+            </svg>
+            <div class="gauge-readout">
+              <span id="snap-bmi" class="bmi-big">--</span>
+              <span id="snap-category" class="status-tag">Enter metrics</span>
+            </div>
+          </div>
+
+          <div class="metric-list">
+            <div class="metric-item">
+              <span>Healthy Weight Range</span>
+              <strong id="snap-range" class="mono-num">--</strong>
+            </div>
+            <div class="metric-item">
+              <span>Est. Body Fat</span>
+              <strong id="snap-bf" class="mono-num">--</strong>
+            </div>
+            <div class="metric-item">
+              <span>BMR / Maintenance (TDEE)</span>
+              <strong id="snap-energy" class="mono-num">--</strong>
+            </div>
+            <div class="metric-item">
+              <span>Target Daily Calories</span>
+              <strong id="snap-target-kcal" class="mono-num accent">--</strong>
+            </div>
+            <div class="metric-item">
+              <span>Projected Timeline</span>
+              <strong id="snap-timeline" class="mono-num">--</strong>
+            </div>
+            <div class="metric-item">
+              <span>Hydration &amp; Daily Steps</span>
+              <strong id="snap-habits" class="mono-num">--</strong>
+            </div>
+          </div>
+
+          <div class="macro-bars">
+            <div class="macro-title">
+              <span>Daily Macro Distribution</span>
+              <span id="snap-macro-text" class="mono-num">--</span>
+            </div>
+            <div class="stacked-bar" aria-hidden="true">
+              <span id="bar-protein" class="bar-seg seg-p" style="width: 33%"></span>
+              <span id="bar-carbs" class="bar-seg seg-c" style="width: 42%"></span>
+              <span id="bar-fat" class="bar-seg seg-f" style="width: 25%"></span>
+            </div>
+            <div class="bar-legend">
+              <span><i class="dot dot-p"></i>Protein</span>
+              <span><i class="dot dot-c"></i>Carbs</span>
+              <span><i class="dot dot-f"></i>Fats</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: MY PLAN -->
+    <section id="tab-plan" class="tab-panel" aria-labelledby="plan-heading">
+      <div class="section-bar">
+        <div>
+          <h1 id="plan-heading">Personalized Blueprint</h1>
+          <p id="plan-focus-copy" class="section-sub">Save or select a profile to explore meals, workouts, and coping techniques.</p>
+        </div>
+        <button id="btn-print-plan" class="btn btn-secondary no-print" type="button">Print / Save PDF</button>
+      </div>
+
+      <div class="plan-kpi-row">
+        <div class="kpi-tile">
+          <span class="kpi-label">Daily Intake</span>
+          <strong id="plan-kcal" class="mono-num">--</strong>
+          <span id="plan-delta" class="kpi-meta">--</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Protein Target</span>
+          <strong id="plan-protein" class="mono-num">--</strong>
+          <span class="kpi-meta">muscle protection</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Fiber &amp; Hydration</span>
+          <strong id="plan-water" class="mono-num">--</strong>
+          <span id="plan-fiber" class="kpi-meta">--</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Daily Steps &amp; Sleep</span>
+          <strong id="plan-steps" class="mono-num">--</strong>
+          <span class="kpi-meta">7.5+ hrs restorative sleep</span>
+        </div>
+      </div>
+
+      <div class="plan-columns">
+        <div class="surface">
+          <div class="surface-head">
+            <h2>Nutrition Schedule</h2>
+            <p>Tailored meals with swap alternatives.</p>
+          </div>
+          <div id="meal-list" class="stack-list"></div>
+        </div>
+
+        <div class="surface">
+          <div class="surface-head">
+            <h2>Coping &amp; Adherence Toolkit</h2>
+            <p>Behavioral strategies for consistency and cravings.</p>
+          </div>
+          <div id="coping-list" class="stack-list"></div>
+        </div>
+      </div>
+
+      <div class="surface workout-surface">
+        <div class="surface-head">
+          <h2>Weekly Workout Split</h2>
+          <p>Progressive structure adapted to your experience and available equipment.</p>
+        </div>
+        <div id="workout-grid" class="workout-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRACKER -->
+    <section id="tab-tracker" class="tab-panel" aria-labelledby="tracker-heading">
+      <div class="section-bar">
+        <div>
+          <h1 id="tracker-heading">Progress &amp; Habit Tracker</h1>
+          <p class="section-sub">Log weight, hydration, sleep, energy, and completed workouts over time.</p>
+        </div>
+        <button id="btn-delete-profile" class="btn btn-danger-ghost" type="button">Delete Active Profile</button>
+      </div>
+
+      <div id="tracker-empty" class="surface empty-state hidden">
+        <p>Create and save a profile in <strong>Assessment</strong> first to unlock persistent check-in tracking.</p>
+      </div>
+
+      <div id="tracker-content" class="tracker-grid">
+        <form id="checkin-form" class="surface">
+          <div class="surface-head">
+            <h2>Log Daily Check-In</h2>
+            <p>Each entry updates your trend chart and informs the AI Coach.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="ci-date">Date</label>
+              <input id="ci-date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="ci-weight">Weight (kg)</label>
+              <input id="ci-weight" type="number" step="0.1" min="30" max="260" required />
+            </div>
+            <div class="field">
+              <label for="ci-water">Water (liters)</label>
+              <input id="ci-water" type="number" step="0.1" min="0" max="12" value="2.5" />
+            </div>
+            <div class="field">
+              <label for="ci-sleep">Sleep (hours)</label>
+              <input id="ci-sleep" type="number" step="0.5" min="0" max="20" value="7.5" />
+            </div>
+            <div class="field">
+              <label for="ci-energy">Energy (1–5)</label>
+              <input id="ci-energy" type="number" min="1" max="5" value="4" />
+            </div>
+            <div class="field">
+              <label for="ci-calories">Calories (optional)</label>
+              <input id="ci-calories" type="number" min="0" max="10000" placeholder="e.g. 2050" />
+            </div>
+            <div class="field span-2 checkbox-field">
+              <input id="ci-workout" type="checkbox" checked />
+              <label for="ci-workout">Completed scheduled workout today</label>
+            </div>
+            <div class="field span-2">
+              <label for="ci-notes">Reflection / Notes</label>
+              <input id="ci-notes" type="text" maxlength="400" placeholder="Felt strong during squats, slept well..." />
+            </div>
+          </div>
+          <button id="btn-save-checkin" class="btn btn-primary full-w" type="submit">Save Check-In</button>
+          <p id="ci-feedback" class="feedback-line" role="status"></p>
+        </form>
+
+        <div class="surface">
+          <div class="surface-head">
+            <h2>Weight &amp; BMI Trajectory</h2>
+            <p id="trend-summary">Baseline logged automatically.</p>
+          </div>
+          <div id="trend-chart-wrap" class="chart-wrap"></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Weight</th>
+                  <th>BMI</th>
+                  <th>Water</th>
+                  <th>Sleep</th>
+                  <th>Workout</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="checkins-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: COACH -->
+    <section id="tab-coach" class="tab-panel" aria-labelledby="coach-heading">
+      <div class="section-bar">
+        <div>
+          <h1 id="coach-heading">Context-Aware AI Coach</h1>
+          <p class="section-sub">Ask questions grounded in your BMI, daily calorie budget, and recent check-ins.</p>
+        </div>
+      </div>
+
+      <div class="surface coach-surface">
+        <div class="quick-prompts">
+          <button class="prompt-chip" data-q="How do I break a weight plateau?" type="button">Break a plateau</button>
+          <button class="prompt-chip" data-q="How should I split my protein macros?" type="button">Protein macro split</button>
+          <button class="prompt-chip" data-q="How can I manage late-night cravings and stress?" type="button">Cravings &amp; sleep</button>
+          <button class="prompt-chip" data-q="What workout focus helps fat loss best?" type="button">Workout strategy</button>
+        </div>
+
+        <div id="coach-thread" class="coach-thread" aria-live="polite"></div>
+
+        <form id="coach-form" class="coach-input-row">
+          <label for="coach-input" class="sr-only">Ask AI Coach</label>
+          <input id="coach-input" type="text" placeholder="Save a profile first, then ask about diet, workouts, hydration, or plateaus..." maxlength="500" required />
+          <button id="btn-send-coach" class="btn btn-primary" type="submit">Ask</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>AI Fitness Ultra · HITAM First-Year Hackathon Winner (Expanded Edition)</span>
+      <span>Educational fitness &amp; nutrition modeling — consult a physician or dietitian for medical advice.</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
