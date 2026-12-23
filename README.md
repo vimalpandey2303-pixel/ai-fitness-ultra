@@ -3,6 +3,17 @@
 **BMI-Based Fitness, Nutrition Modeling & Progress Tracking Platform**  
 *Winner — HITAM First-Year Hackathon (Debutant Category), expanded in 2nd year with progress tracking, adaptive programming, and coaching tools.*
 
+## Screenshots
+
+### Assessment & Live Metabolic Snapshot
+![AI Fitness Ultra Assessment & BMI Gauge](docs/screenshots/assessment.png)
+
+### Personalized Blueprint (Meals, Coping Toolkit & Weekly Workout Split)
+![AI Fitness Ultra Personalized Plan](docs/screenshots/my-plan.png)
+
+### Progress & Habit Tracker
+![AI Fitness Ultra Progress Tracker](docs/screenshots/progress-tracker.png)
+
 ## Features
 
 - **BMI & Metabolic Engine**: Computes BMI (WHO **Asian-Pacific** & **Global** cutoffs), healthy weight range, ponderal index, Deurenberg estimated body fat %, Mifflin-St Jeor **BMR**, and **TDEE**.
