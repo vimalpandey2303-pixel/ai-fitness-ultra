@@ -848,7 +848,8 @@ input:focus, select:focus {
   display: flex;
   border-top: 1px solid var(--ink);
 }
-.coach-send input { border: 0; background: var(--white); padding: 0.85rem 1rem; }
+.coach-send input { border: 0; background: var(--white); padding: 0.85rem 1rem; flex: 1 1 auto; }
+.coach-send .btn { white-space: nowrap; flex: 0 0 auto; }
 
 /* FOOTER */
 .footer {
